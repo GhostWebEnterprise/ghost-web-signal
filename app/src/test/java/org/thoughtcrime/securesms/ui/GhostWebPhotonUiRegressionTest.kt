@@ -189,4 +189,22 @@ class GhostWebPhotonUiRegressionTest {
     val version = context.getString(R.string.ghostweb_ui_gate_version)
     assertEquals("photon-2", version)
   }
+
+  @Test
+  fun conversationListRow_photonBackgroundResourceIsAvailable() {
+    assertNotNull(context.getDrawable(R.drawable.conversation_list_item_background))
+    assertNotNull(context.getDrawable(R.drawable.unread_count_background_new))
+    assertNotNull(context.getColor(R.color.ConversationListTabs__unread))
+    assertTrue(R.layout.conversation_list_item_view != 0)
+  }
+
+  @Test
+  fun conversationComposerAndMessageBubbles_photonResourcesAreAvailable() {
+    val themed = themedContext()
+    assertNotNull(themed.getDrawableSafe(R.drawable.compose_background))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_alone))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_alone))
+    assertTrue(themed.getColor(R.color.ghostweb_message_received_glass) != themed.getColor(R.color.ghostweb_message_sent_glass))
+    assertTrue(R.layout.conversation_input_panel != 0)
+  }
 }

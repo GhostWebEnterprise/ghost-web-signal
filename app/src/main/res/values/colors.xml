@@ -49,6 +49,8 @@
     <color name="ghostweb_glass_30">#4D5B9DFF</color>
     <color name="ghostweb_glass_40">#665B9DFF</color>
     <color name="ghostweb_glass_surface">#CC0D1A33</color>
+    <color name="ghostweb_message_received_glass">#CC101A2B</color>
+    <color name="ghostweb_message_sent_glass">#D01A2B49</color>
     <color name="ghostweb_glass_surface_elevated">#E6132445</color>
     <color name="ghostweb_glass_10_light">#1A2B7BFF</color>
     <color name="ghostweb_glass_20_light">#332B7BFF</color>
