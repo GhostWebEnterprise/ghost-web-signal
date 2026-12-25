@@ -186,4 +186,15 @@ class GhostWebPhotonUiRegressionTest {
     assertNotNull(row.background)
     assertNotNull(context.getDrawable(R.drawable.conversation_list_item_background_default))
   }
+
+  @Test
+  fun conversationComposerAndMessageBubbles_inflateWithPhotonResources() {
+    val themed = themedContext()
+    val panel = LayoutInflater.from(themed).inflate(R.layout.conversation_input_panel, FrameLayout(themed), false)
+    assertNotNull(panel.findViewById<View>(R.id.compose_bubble))
+    assertNotNull(themed.getDrawableSafe(R.drawable.compose_background))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_alone))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_alone))
+    assertTrue(themed.getColor(R.color.ghostweb_message_received_glass) != themed.getColor(R.color.ghostweb_message_sent_glass))
+  }
 }
