@@ -174,4 +174,16 @@ class GhostWebPhotonUiRegressionTest {
     val version = context.getString(R.string.ghostweb_ui_gate_version)
     assertEquals("photon-2", version)
   }
+
+  @Test
+  fun conversationListRow_inflatesWithAvatarUnreadStateAndGlassBackground() {
+    val parent = FrameLayout(context)
+    val row = LayoutInflater.from(context)
+      .inflate(R.layout.conversation_list_item_view, parent, false)
+
+    assertNotNull(row.findViewById<View>(R.id.conversation_list_item_avatar))
+    assertNotNull(row.findViewById<View>(R.id.conversation_list_item_unread_indicator))
+    assertNotNull(row.background)
+    assertNotNull(context.getDrawable(R.drawable.conversation_list_item_background_default))
+  }
 }
