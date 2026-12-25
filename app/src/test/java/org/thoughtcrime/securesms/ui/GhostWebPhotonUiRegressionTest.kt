@@ -180,7 +180,7 @@ class GhostWebPhotonUiRegressionTest {
     assertNotNull(context.getDrawable(R.drawable.conversation_list_item_background))
     assertNotNull(context.getDrawable(R.drawable.unread_count_background_new))
     assertNotNull(context.getColor(R.color.ConversationListTabs__unread))
-    assertEquals(1, R.layout.conversation_list_item_view.let { 1 })
+    assertTrue(R.layout.conversation_list_item_view != 0)
   }
 
   @Test
@@ -190,6 +190,6 @@ class GhostWebPhotonUiRegressionTest {
     assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_alone))
     assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_alone))
     assertTrue(themed.getColor(R.color.ghostweb_message_received_glass) != themed.getColor(R.color.ghostweb_message_sent_glass))
-    assertEquals(1, R.layout.conversation_input_panel.let { 1 })
+    assertTrue(R.layout.conversation_input_panel != 0)
   }
 }
