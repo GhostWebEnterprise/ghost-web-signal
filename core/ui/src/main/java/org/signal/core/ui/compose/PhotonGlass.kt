@@ -9,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -42,29 +41,29 @@ fun PhotonGlassCard(
   modifier: Modifier = Modifier,
   cornerRadius: Dp = 22.dp,
   elevated: Boolean = false,
-  content: @Composable BoxScope.() -> Unit
+  content: @Composable BoxScope.() -> Unit,
 ) {
   val shape = RoundedCornerShape(cornerRadius)
   val fill = if (elevated) PhotonGlassTokens.SurfaceElevated else PhotonGlassTokens.Surface
 
   Box(
     modifier = modifier
-      .then(Modifier.shadow(
+      .shadow(
         elevation = if (elevated) 12.dp else 6.dp,
         shape = shape,
         ambientColor = PhotonGlassTokens.Glow,
-        spotColor = PhotonGlassTokens.Glow
-      ))
+        spotColor = PhotonGlassTokens.Glow,
+      )
       .clip(shape)
       .background(
         brush = Brush.verticalGradient(
           colors = listOf(
             fill.copy(alpha = if (elevated) 0.88f else 0.78f),
-            fill.copy(alpha = if (elevated) 0.72f else 0.64f)
-          )
-        )
+            fill.copy(alpha = if (elevated) 0.72f else 0.64f),
+          ),
+        ),
       )
       .border(1.dp, PhotonGlassTokens.Edge, shape),
-    content = content
+    content = content,
   )
 }
