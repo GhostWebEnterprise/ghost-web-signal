@@ -78,11 +78,11 @@ jobs:
       - name: Create and push release tag
         run: |
           tag="${{ steps.extract_version.outputs.version }}"
-          git tag -f "$tag"
+          git tag "$tag"
           if [ -n "${{ secrets.PUBLISH_PAT }}" ]; then
             git remote set-url origin "https://x-access-token:${{ secrets.PUBLISH_PAT }}@github.com/${{ github.repository }}.git"
           fi
-          git push -f origin "$tag"
+          git push origin "$tag"
 
   release:
     name: Build and publish APK

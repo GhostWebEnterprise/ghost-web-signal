@@ -188,7 +188,13 @@ class GhostWebPhotonUiRegressionTest {
     val themed = themedContext()
     assertNotNull(themed.getDrawableSafe(R.drawable.compose_background))
     assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_alone))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_start))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_middle))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_received_end))
     assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_alone))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_start))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_middle))
+    assertNotNull(themed.getDrawableSafe(R.drawable.message_bubble_background_sent_end))
     assertTrue(themed.getColor(R.color.ghostweb_message_received_glass) != themed.getColor(R.color.ghostweb_message_sent_glass))
     assertTrue(R.layout.conversation_input_panel != 0)
   }

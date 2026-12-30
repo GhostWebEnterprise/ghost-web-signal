@@ -9,7 +9,8 @@
                 android:bottomRightRadius="@dimen/message_corner_radius"
                 android:topLeftRadius="@dimen/message_corner_collapse_radius"
                 android:topRightRadius="@dimen/message_corner_radius" />
-            <solid android:color="@color/white" />
+            <solid android:color="@color/ghostweb_message_received_glass" />
+            <stroke android:width="1dp" android:color="@color/ghostweb_signal_outline_subtle" />
         </shape>
     </item>
 </layer-list>
